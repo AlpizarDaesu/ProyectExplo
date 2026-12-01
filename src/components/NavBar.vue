@@ -17,10 +17,9 @@
       @mouseenter="showMenuCont = true"
       @mouseleave="showMenuCont = false"
     >
-      <span class="menu-title">Juegos</span>
+      <span class="menu-title">MiniJuego</span>
       <Transition name="dropdown">
         <div v-if="showMenuCont" class="dropdown-content">
-          <RouterLink to="/us">Nuestra seleccion</RouterLink>
           <RouterLink to="/MiniJuego">Dragones y Mazmorras</RouterLink>
         </div>
       </Transition>
@@ -34,7 +33,8 @@
       <span class="menu-title">Tienda</span>
       <Transition name="dropdown">
         <div v-if="showMenuT" class="dropdown-content">
-          <RouterLink to="/Tienda">Descubre nuestros productos</RouterLink>
+          <RouterLink to="/Tienda">Productos</RouterLink>
+          <RouterLink to="/Preventa">Proximos lanzamientos</RouterLink>
         </div>
       </Transition>
     </div>
@@ -47,11 +47,36 @@
       Calendario
     </RouterLink>
 
-    <div v-if="currentUser" class="session-menu">
-      <span class="role-badge">{{ currentUser.rol }}</span>
-      <button type="button" class="logout-button" @click="handleLogout">
-        Cerrar sesión
+    <div
+      v-if="currentUser"
+      class="dropdown session-menu"
+      @mouseenter="showSessionMenu = true"
+      @mouseleave="showSessionMenu = false"
+      @focusin="showSessionMenu = true"
+      @focusout="handleSessionFocusOut"
+      @keydown.esc="showSessionMenu = false"
+    >
+      <button
+        type="button"
+        class="user-menu-button"
+        :aria-label="`Menú de usuario: ${currentUser.rol}`"
+        :title="`Menú de usuario: ${currentUser.rol}`"
+        aria-haspopup="true"
+        :aria-expanded="showSessionMenu"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M5 21a7 7 0 0 1 14 0" />
+        </svg>
       </button>
+      <Transition name="dropdown">
+        <div v-if="showSessionMenu" class="dropdown-content">
+          <span class="session-name">{{ currentUser.nickName }}</span>
+          <button type="button" class="logout-button" @click="handleLogout">
+            Cerrar sesión
+          </button>
+        </div>
+      </Transition>
     </div>
 
     <div class="navbar-actions">
@@ -70,6 +95,7 @@
       </RouterLink>
 
       <RouterLink
+        v-if="currentUser"
         to="/carrito"
         class="cart-button"
         :aria-label="`Ir al carrito, ${cartItems.length} artículos`"
@@ -108,9 +134,21 @@ import { cartItems } from '../stores/cart'
 
 const showMenuCont = ref(false)
 const showMenuT = ref(false)
+const showSessionMenu = ref(false)
 const router = useRouter()
 
+const handleSessionFocusOut = (event: FocusEvent) => {
+  const nextTarget = event.relatedTarget
+  if (nextTarget instanceof Node && event.currentTarget instanceof HTMLElement &&
+      event.currentTarget.contains(nextTarget)) {
+    return
+  }
+
+  showSessionMenu.value = false
+}
+
 const handleLogout = () => {
+  showSessionMenu.value = false
   logout()
   void router.push('/inscribirse')
 }
@@ -215,29 +253,27 @@ a,
   gap: 0.6rem;
 }
 
-.role-badge {
-  padding: 0.35rem 0.65rem;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  color: var(--accent);
-  font-size: 0.78rem;
-  font-weight: 800;
-}
-
-.logout-button {
-  border: 1px solid var(--border);
-  border-radius: 0.6rem;
-  background: var(--surface-raised);
-  color: var(--text);
-  cursor: pointer;
-  padding: 0.45rem 0.65rem;
-  font: inherit;
-  font-size: 0.78rem;
+.session-name {
+  padding: 0.2rem 0.25rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
   font-weight: 700;
 }
 
+.logout-button {
+  border: 0;
+  border-radius: 0.3rem;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  padding: 0.2rem 0.25rem;
+  font: inherit;
+  text-align: left;
+}
+
 .logout-button:hover {
-  border-color: var(--accent);
+  background: #33234d;
 }
 
 .navbar-actions {
@@ -247,6 +283,7 @@ a,
 }
 
 .register-button,
+.user-menu-button,
 .chat-button,
 .cart-button {
   display: inline-flex;
@@ -263,6 +300,7 @@ a,
 }
 
 .register-button:hover,
+.user-menu-button:hover,
 .chat-button:hover,
 .cart-button:hover {
   transform: translateY(-1px);
@@ -293,6 +331,7 @@ a,
 }
 
 .register-button svg,
+.user-menu-button svg,
 .chat-button svg,
 .cart-button svg {
   width: 1.35rem;
@@ -314,8 +353,5 @@ a,
     margin-left: auto;
   }
 
-  .role-badge {
-    display: none;
-  }
 }
 </style>

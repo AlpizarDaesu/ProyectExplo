@@ -9,6 +9,7 @@ import Tienda from '../components/tienda.vue'
 import Carrito from '../components/carrito.vue'
 import CalendarioView from '../views/calendarioview.vue'
 import GraciasView from '../views/graciasview.vue'
+import Preventa from '../components/preventa.vue'
 
 
 const router = createRouter({
@@ -23,6 +24,7 @@ const router = createRouter({
     { path: '/tienda', component: Tienda },
     { path: '/carrito', component: Carrito },
     { path: '/gracias', component: GraciasView },
+    {path: '/Preventa', component: Preventa},
     {
       path: '/calendario',
       component: CalendarioView,

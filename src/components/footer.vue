@@ -4,7 +4,7 @@
       <div class="footer__brand">
         <span class="footer__logo">GS</span>
         <div>
-          <strong>The GaymerShop</strong>
+          <strong>The GamerShop</strong>
           <p>Descubre miles de juegos y guías.</p>
         </div>
       </div>

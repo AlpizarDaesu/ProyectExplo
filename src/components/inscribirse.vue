@@ -2,7 +2,7 @@
   <section class="login-page">
     <div class="login-card">
       <div class="login-card__header">
-       
+
         <p class="login-card__eyebrow">Uady Cursos</p>
         <h1>Bienvenido</h1>
         <p class="login-card__description">
@@ -10,30 +10,7 @@
         </p>
       </div>
 
-      <div class="social-login" aria-label="Inicia sesión con una red social">
-        <p>Inicia sesión con:</p>
-        <div class="social-login__buttons">
-          <button class="social-button" type="button" aria-label="Google">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="#4285F4" d="M21.6 12.23c0-.71-.06-1.4-.18-2.06H12v3.9h5.38a4.6 4.6 0 0 1-2 3.02v2.5h3.24c1.9-1.75 2.98-4.32 2.98-7.36Z"/>
-              <path fill="#34A853" d="M12 22c2.7 0 4.97-.9 6.62-2.42l-3.24-2.5c-.9.6-2.05.96-3.38.96-2.6 0-4.8-1.56-5.59-3.66H3.07v2.58A10 10 0 0 0 12 22Z"/>
-              <path fill="#FBBC05" d="M6.41 13.48A6.02 6.02 0 0 1 6.1 12c0-.5.09-.99.31-1.48V7.94H3.07A10 10 0 0 0 2 12c0 1.61.39 3.13 1.07 4.06l3.34-2.58Z"/>
-              <path fill="#EA4335" d="M12 5.97c1.47 0 2.78.5 3.82 1.5l2.87-2.87A9.63 9.63 0 0 0 12 2a10 10 0 0 0-8.93 5.94l3.34 2.58C7.2 7.53 9.4 5.97 12 5.97Z"/>
-            </svg>
-          </button>
-        
-          <button class="social-button" type="button" aria-label="Microsoft">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="#F25022" d="M2 2h9.5v9.5H2V2Z"/>
-              <path fill="#7F5AF0" d="M12.5 2H22v9.5h-9.5V2Z"/>
-              <path fill="#00A4EF" d="M2 12.5h9.5V22H2v-9.5Z"/>
-              <path fill="#FFB900" d="M12.5 12.5H22V22h-9.5v-9.5Z"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="divider"><span>O rellena tus datos:</span></div>
+      <div class="divider"><span>Rellena los campos</span></div>
 
       <form class="login-form" @submit="handleSubmit">
         <div class="form-field">
@@ -80,14 +57,6 @@
           {{ loginMessage }}
         </p>
       </form>
-
-      <div class="login-links">
-        <a href="#forgot-password">¿He olvidado mi contraseña?</a>
-        <p>
-          ¿No tienes cuenta en Cursos UADY?
-          <a href="#register">Regístrate</a>
-        </p>
-      </div>
     </div>
   </section>
 </template>
